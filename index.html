@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enhanced Vision and Speech-Driven Mouse-Less HCI System</title>
+  <meta name="description" content="A touchless Human-Computer Interaction system combining computer vision hand gestures and speech recognition for mouse-less desktop control." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background Ambient Glows -->
+  <div class="bg-glow glow-1" aria-hidden="true"></div>
+  <div class="bg-glow glow-2" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#hero" class="logo">
+        <span class="logo-dot"></span>
+        <span>Touchless<strong>HCI</strong></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#gestures">Gestures</a>
+        <a href="#voice">Voice</a>
+        <a href="#stack">Tech Stack</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#demo">Demo</a>
+        <a href="https://github.com/sangeereddy30/Enhanced-Vision-and-speech-driven-mouse-less-HCI-System" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section id="hero" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Python &bull; Computer Vision &bull; Speech Recognition
+          </div>
+          <h1>
+            Enhanced Vision &amp; Speech-Driven
+            <span class="gradient-text">Mouse-Less HCI System</span>
+          </h1>
+          <p class="hero-subtitle">
+            Control your desktop without touching a mouse. This project combines real-time hand gesture tracking and voice commands to deliver an intuitive, touchless Human-Computer Interaction experience.
+          </p>
+          <div class="hero-actions">
+            <a href="https://github.com/sangeereddy30/Enhanced-Vision-and-speech-driven-mouse-less-HCI-System" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+              View on GitHub
+            </a>
+            <a href="#demo" class="btn btn-secondary">Watch Demo Placeholder</a>
+          </div>
+          <p class="hero-note">
+            <strong>Note:</strong> This website is a static project showcase. The actual Python application runs locally with webcam, microphone, and OS-level control permissions.
+          </p>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="terminal-card">
+            <div class="terminal-header">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="terminal-title">dual-modal-hci-pipeline</span>
+            </div>
+            <div class="terminal-body">
+              <div class="modal-pill cyan">
+                <div class="pill-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+                </div>
+                <div>
+                  <strong>Vision Channel</strong>
+                  <span>OpenCV &bull; MediaPipe Hand Tracking</span>
+                </div>
+              </div>
+              <div class="modal-pill violet">
+                <div class="pill-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                </div>
+                <div>
+                  <strong>Speech Channel</strong>
+                  <span>SpeechRecognition &bull; PyAudio</span>
+                </div>
+              </div>
+              <div class="pipeline-divider">
+                <span>Local OS Execution</span>
+              </div>
+              <div class="modal-pill neutral">
+                <div class="pill-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="m13 13 6 6"/></svg>
+                </div>
+                <div>
+                  <strong>PyAutoGUI Controller</strong>
+                  <span>Move &bull; Click &bull; Scroll &bull; Pause &bull; Open Apps</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Project Overview -->
+    <section id="overview" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Project Overview</span>
+          <h2>Bridging Natural Human Input with Desktop Control</h2>
+          <p>
+            Traditional mice and touchpads require physical contact, which can be limiting for accessibility, presentations, and hands-free workflows. This Python-based system enables touchless interaction by combining camera-driven hand gestures with microphone-driven voice commands.
+          </p>
+        </div>
+
+        <div class="overview-grid">
+          <div class="glass-card reveal">
+            <h3>The Problem</h3>
+            <p>
+              Standard desktop interaction depends heavily on physical pointing devices. Environments where touchless operation is preferred or necessary need an intuitive alternative that feels responsive without requiring specialized hardware.
+            </p>
+          </div>
+          <div class="glass-card reveal">
+            <h3>The Solution</h3>
+            <p>
+              A dual-input HCI architecture built with widely accessible libraries. A standard webcam tracks hand landmarks for cursor movement and gestures, while a microphone listens for spoken commands to trigger clicks, scrolling, and application launches.
+            </p>
+          </div>
+          <div class="glass-card reveal">
+            <h3>Local Execution Model</h3>
+            <p>
+              Because the system interacts directly with the webcam, microphone, and operating-system cursor, it runs locally on the user&rsquo;s computer using Python, Flask, OpenCV, MediaPipe, SpeechRecognition, PyAudio, and PyAutoGUI.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Key Features -->
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Capabilities</span>
+          <h2>Key Features</h2>
+          <p>Core touchless desktop controls supported by the project.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon cyan">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="m13 13 6 6"/></svg>
+            </div>
+            <h3>Hand Gesture Cursor Movement</h3>
+            <p>Move the desktop cursor smoothly across the screen using real-time hand tracking captured from a local webcam.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon violet">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3>Gesture-Based Left Click</h3>
+            <p>Perform left-click actions through recognized hand gestures without needing to press a physical mouse button.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon cyan">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+            </div>
+            <h3>Gesture-Based Scrolling</h3>
+            <p>Scroll through web pages, documents, and interfaces using dedicated hand gesture inputs.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon violet">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </div>
+            <h3>Fist Gesture to Pause</h3>
+            <p>Make a fist gesture to temporarily pause cursor movement, helping prevent unintended pointer drift while resting your hand.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon cyan">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            </div>
+            <h3>Voice-Based Mouse Control</h3>
+            <p>Supplement hand tracking with microphone input to trigger desktop actions hands-free using spoken commands.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon violet">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 8 6 4-6 4Z"/></svg>
+            </div>
+            <h3>Voice Actions &amp; App Launching</h3>
+            <p>Execute left click, right click, scrolling, and open applications directly through speech recognition commands.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How the System Works -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Process</span>
+          <h2>How the System Works</h2>
+          <p>Four straightforward stages translate human motion and speech into OS-level actions.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card reveal">
+            <span class="step-number">01</span>
+            <h3>Capture Inputs</h3>
+            <p>The local webcam streams live video frames via OpenCV, while PyAudio captures audio from the microphone.</p>
+          </div>
+          <div class="step-card reveal">
+            <span class="step-number">02</span>
+            <h3>Detect &amp; Recognize</h3>
+            <p>MediaPipe identifies hand landmarks to classify gestures, and SpeechRecognition converts spoken audio into command text.</p>
+          </div>
+          <div class="step-card reveal">
+            <span class="step-number">03</span>
+            <h3>Map to Actions</h3>
+            <p>The Python &amp; Flask application routes recognized gestures and voice phrases to the corresponding desktop control instruction.</p>
+          </div>
+          <div class="step-card reveal">
+            <span class="step-number">04</span>
+            <h3>Execute on OS</h3>
+            <p>PyAutoGUI performs the cursor movement, left/right click, scrolling, pause state, or application launch on the host operating system.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Gesture Recognition & 6. Voice Commands -->
+    <section id="gestures" class="section section-alt">
+      <div class="container dual-section">
+        <!-- Gesture Recognition -->
+        <div class="panel reveal">
+          <div class="panel-header">
+            <span class="tag cyan">Computer Vision</span>
+            <h2>Gesture Recognition</h2>
+            <p>Powered by OpenCV and MediaPipe hand landmark tracking for responsive, camera-based control.</p>
+          </div>
+          <ul class="action-list">
+            <li>
+              <span class="action-dot cyan"></span>
+              <div>
+                <strong>Cursor Movement</strong>
+                <p>Tracks hand position from the webcam stream and translates it to screen coordinates.</p>
+              </div>
+            </li>
+            <li>
+              <span class="action-dot cyan"></span>
+              <div>
+                <strong>Left Click</strong>
+                <p>Triggers a standard left mouse click via gesture recognition.</p>
+              </div>
+            </li>
+            <li>
+              <span class="action-dot cyan"></span>
+              <div>
+                <strong>Scrolling</strong>
+                <p>Enables touchless vertical scrolling through content and documents.</p>
+              </div>
+            </li>
+            <li>
+              <span class="action-dot cyan"></span>
+              <div>
+                <strong>Fist Gesture (Pause)</strong>
+                <p>Pauses cursor movement when a closed fist is detected, preventing accidental input.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Voice Commands -->
+        <div class="panel reveal" id="voice">
+          <div class="panel-header">
+            <span class="tag violet">Speech Recognition</span>
+            <h2>Voice Command Control</h2>
+            <p>Powered by SpeechRecognition and PyAudio for hands-free mouse actions and quick navigation.</p>
+          </div>
+          <ul class="action-list">
+            <li>
+              <span class="action-dot violet"></span>
+              <div>
+                <strong>Left Click</strong>
+                <p>Execute a left click using a spoken command without moving your hand.</p>
+              </div>
+            </li>
+            <li>
+              <span class="action-dot violet"></span>
+              <div>
+                <strong>Right Click</strong>
+                <p>Open context menus with a voice-triggered right click.</p>
+              </div>
+            </li>
+            <li>
+              <span class="action-dot violet"></span>
+              <div>
+                <strong>Scrolling</strong>
+                <p>Navigate long pages or files hands-free using voice scroll commands.</p>
+              </div>
+            </li>
+            <li>
+              <span class="action-dot violet"></span>
+              <div>
+                <strong>Open Applications</strong>
+                <p>Launch desktop applications directly through recognized voice instructions.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Technology Stack -->
+    <section id="stack" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Built With</span>
+          <h2>Technology Stack</h2>
+          <p>The core technologies powering the Enhanced Vision and Speech-Driven Mouse-Less HCI System.</p>
+        </div>
+
+        <div class="tech-grid">
+          <div class="tech-card reveal">
+            <span class="tech-name">Python</span>
+            <span class="tech-role">Core Language</span>
+          </div>
+          <div class="tech-card reveal">
+            <span class="tech-name">Flask</span>
+            <span class="tech-role">Web Interface / Server</span>
+          </div>
+          <div class="tech-card reveal">
+            <span class="tech-name">OpenCV</span>
+            <span class="tech-role">Video Capture &amp; Vision</span>
+          </div>
+          <div class="tech-card reveal">
+            <span class="tech-name">MediaPipe</span>
+            <span class="tech-role">Hand Landmark Tracking</span>
+          </div>
+          <div class="tech-card reveal">
+            <span class="tech-name">SpeechRecognition</span>
+            <span class="tech-role">Voice Command Parsing</span>
+          </div>
+          <div class="tech-card reveal">
+            <span class="tech-name">PyAudio</span>
+            <span class="tech-role">Microphone Audio Input</span>
+          </div>
+          <div class="tech-card reveal">
+            <span class="tech-name">PyAutoGUI</span>
+            <span class="tech-role">OS Mouse &amp; App Control</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Project Architecture / Workflow -->
+    <section id="architecture" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">System Design</span>
+          <h2>Architecture &amp; Workflow</h2>
+          <p>High-level flow showing how webcam and microphone inputs are processed locally and dispatched to the operating system.</p>
+        </div>
+
+        <div class="diagram-wrapper reveal">
+          <img src="assets/workflow.svg" alt="System architecture diagram showing webcam and microphone inputs flowing into OpenCV/MediaPipe and SpeechRecognition engines, coordinated by Python and Flask, and executed by PyAutoGUI." loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Demo Video Section (Placeholder) -->
+    <section id="demo" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Walkthrough</span>
+          <h2>Project Demo</h2>
+          <p>Replace this placeholder with your recorded demonstration video or YouTube embed when ready.</p>
+        </div>
+
+        <div class="demo-placeholder reveal">
+          <div class="demo-inner">
+            <div class="play-ring">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </div>
+            <h3>Demo Video Placeholder</h3>
+            <p>
+              To add your demo video later, place an <code>.mp4</code> file in the <code>assets/</code> folder or embed a YouTube <code>&lt;iframe&gt;</code> inside this container in <code>index.html</code>.
+            </p>
+            <div class="demo-badges">
+              <span>Webcam Gesture Demo</span>
+              <span>Voice Command Demo</span>
+              <span>Local Execution</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. GitHub Repository Callout -->
+    <section id="repository" class="section section-alt">
+      <div class="container">
+        <div class="cta-card reveal">
+          <div>
+            <span class="section-eyebrow">Open Source</span>
+            <h2>Explore the Source Code</h2>
+            <p>
+              Visit the GitHub repository to review the Python implementation, setup details, and project files for running the application locally.
+            </p>
+          </div>
+          <a href="https://github.com/sangeereddy30/Enhanced-Vision-and-speech-driven-mouse-less-HCI-System" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+            Open GitHub Repository &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <strong>Enhanced Vision and Speech-Driven Mouse-Less HCI System</strong>
+        <p class="footer-sub">Static showcase website hosted via GitHub Pages. No browser-side mouse control is claimed.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#hero">Back to Top</a>
+        <a href="https://github.com/sangeereddy30/Enhanced-Vision-and-speech-driven-mouse-less-HCI-System" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
