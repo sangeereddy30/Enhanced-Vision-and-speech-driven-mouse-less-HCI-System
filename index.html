@@ -32,6 +32,7 @@
         <a href="#voice">Voice</a>
         <a href="#stack">Tech Stack</a>
         <a href="#architecture">Architecture</a>
+        <a href="#setup">Local Setup</a>
         <a href="#demo">Demo</a>
         <a href="https://github.com/sangeereddy30/Enhanced-Vision-and-speech-driven-mouse-less-HCI-System" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">GitHub</a>
       </nav>
@@ -45,7 +46,7 @@
         <div class="hero-content reveal">
           <div class="badge">
             <span class="badge-dot"></span>
-            Python &bull; Computer Vision &bull; Speech Recognition
+            Python &bull; Flask &bull; MediaPipe &bull; SpeechRecognition
           </div>
           <h1>
             Enhanced Vision &amp; Speech-Driven
@@ -64,7 +65,7 @@
             <a href="https://www.loom.com/share/00c0a66008fa4ebe9dc1ed4129943fe5?t=301" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Watch Explanation Video</a>
           </div>
           <p class="hero-note">
-            <strong>Note:</strong> This website is a static project showcase. The actual Python application runs locally with webcam, microphone, and OS-level control permissions.
+            <strong>Note:</strong> This website is a static project showcase. The actual Python application runs locally with webcam, microphone, and OS-level control permissions and cannot control a visitor&rsquo;s cursor from the browser.
           </p>
         </div>
 
@@ -367,23 +368,167 @@
       </div>
     </section>
 
-    <!-- 8. Project Architecture / Workflow -->
+    <!-- 8. Project Architecture / Workflow (Expanded System Design) -->
     <section id="architecture" class="section section-alt">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-eyebrow">System Design</span>
-          <h2>Architecture &amp; Workflow</h2>
-          <p>High-level flow showing how webcam and microphone inputs are processed locally and dispatched to the operating system.</p>
+          <h2>Architecture, Data Flow &amp; Design Decisions</h2>
+          <p>Detailed breakdown of how dual-modal inputs are captured, arbitrated, and dispatched to the operating system without race conditions or accidental clicks.</p>
         </div>
 
-        <div class="diagram-wrapper reveal">
+        <div class="diagram-wrapper reveal" style="margin-bottom: 28px;">
           <img src="assets/workflow.svg" alt="System architecture diagram showing webcam and microphone inputs flowing into OpenCV/MediaPipe and SpeechRecognition engines, coordinated by Python and Flask, and executed by PyAutoGUI." loading="lazy" />
+        </div>
+
+        <div class="overview-grid" style="margin-bottom: 28px;">
+          <div class="glass-card reveal">
+            <h3>1. Perception &amp; Acquisition Layer</h3>
+            <p>
+              <strong>Vision:</strong> OpenCV captures BGR webcam frames and converts them for MediaPipe hand landmark extraction.<br />
+              <strong>Speech:</strong> PyAudio streams microphone buffers into SpeechRecognition for intent transcription.
+            </p>
+          </div>
+          <div class="glass-card reveal">
+            <h3>2. State &amp; Arbitration Layer</h3>
+            <p>
+              Flask serves the local control/status interface while the Python coordinator tracks gesture states (active tracking, click, scroll, and <strong>fist-pause</strong>) and debounces voice commands to prevent duplicate OS calls.
+            </p>
+          </div>
+          <div class="glass-card reveal">
+            <h3>3. OS Automation &amp; Safety Layer</h3>
+            <p>
+              PyAutoGUI maps normalized landmark coordinates to display resolution and executes clicks, scrolls, or app launches. Local execution keeps hardware access strictly on the host machine.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel reveal" style="overflow-x: auto;">
+          <div class="panel-header" style="margin-bottom: 16px;">
+            <span class="tag cyan">Modality Matrix</span>
+            <h3>Control Mapping &amp; Failure-Mode Handling</h3>
+          </div>
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left;">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--border); color: var(--cyan);">
+                <th style="padding: 12px 14px;">Action</th>
+                <th style="padding: 12px 14px;">Primary Modality</th>
+                <th style="padding: 12px 14px;">Fallback / Companion</th>
+                <th style="padding: 12px 14px;">Design Safeguard</th>
+              </tr>
+            </thead>
+            <tbody style="color: var(--text-muted);">
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 12px 14px; color: var(--text);">Cursor Movement</td>
+                <td style="padding: 12px 14px;">MediaPipe Hand Landmarks</td>
+                <td style="padding: 12px 14px;">Voice Control</td>
+                <td style="padding: 12px 14px;">Fist gesture pauses tracking to prevent drift</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 12px 14px; color: var(--text);">Left Click</td>
+                <td style="padding: 12px 14px;">Hand Gesture</td>
+                <td style="padding: 12px 14px;">Voice Command</td>
+                <td style="padding: 12px 14px;">Cooldown / state check avoids accidental double-clicks</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 12px 14px; color: var(--text);">Right Click</td>
+                <td style="padding: 12px 14px;">Voice Command</td>
+                <td style="padding: 12px 14px;">Local OS Context</td>
+                <td style="padding: 12px 14px;">Explicit speech intent reduces false context menus</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 12px 14px; color: var(--text);">Scrolling</td>
+                <td style="padding: 12px 14px;">Hand Gesture</td>
+                <td style="padding: 12px 14px;">Voice Command</td>
+                <td style="padding: 12px 14px;">Bounded scroll step prevents runaway page jumps</td>
+              </tr>
+              <tr>
+                <td style="padding: 12px 14px; color: var(--text);">Open Applications</td>
+                <td style="padding: 12px 14px;">Voice Command</td>
+                <td style="padding: 12px 14px;">Manual OS Launch</td>
+                <td style="padding: 12px 14px;">Requires local OS permissions and explicit phrase match</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8b. Local Requirements & Scope Boundaries -->
+    <section id="setup" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Deployment &amp; Scope</span>
+          <h2>Local Requirements &amp; Showcase Boundaries</h2>
+          <p>Clear separation between what runs on GitHub Pages and what the Python runtime needs on your desktop.</p>
+        </div>
+
+        <div class="dual-section">
+          <div class="panel reveal">
+            <div class="panel-header">
+              <span class="tag cyan">Host Machine</span>
+              <h3>Runtime Prerequisites</h3>
+            </div>
+            <ul class="action-list">
+              <li>
+                <span class="action-dot cyan"></span>
+                <div>
+                  <strong>Hardware</strong>
+                  <p>Working webcam for OpenCV/MediaPipe tracking and microphone for PyAudio capture.</p>
+                </div>
+              </li>
+              <li>
+                <span class="action-dot cyan"></span>
+                <div>
+                  <strong>OS Permissions</strong>
+                  <p>Accessibility / input-control permissions so PyAutoGUI can move the pointer and launch apps.</p>
+                </div>
+              </li>
+              <li>
+                <span class="action-dot cyan"></span>
+                <div>
+                  <strong>Python Environment</strong>
+                  <p>Clone <code>Enhanced-Vision-and-speech-driven-mouse-less-HCI-System</code> and run the Flask/Python entrypoints locally.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel reveal">
+            <div class="panel-header">
+              <span class="tag violet">GitHub Pages</span>
+              <h3>What This Website Does &amp; Doesn&rsquo;t Do</h3>
+            </div>
+            <ul class="action-list">
+              <li>
+                <span class="action-dot violet"></span>
+                <div>
+                  <strong>Static Showcase Only</strong>
+                  <p>Hosted with HTML, CSS, and JS&mdash;no backend, database, paid APIs, or browser-side mouse hijacking.</p>
+                </div>
+              </li>
+              <li>
+                <span class="action-dot violet"></span>
+                <div>
+                  <strong>Non-Invasive Repo Addition</strong>
+                  <p>Keeps your existing Python source files untouched while documenting architecture and video proof.</p>
+                </div>
+              </li>
+              <li>
+                <span class="action-dot violet"></span>
+                <div>
+                  <strong>Verifiable Artifacts</strong>
+                  <p>Pairs repository links with your Loom walkthrough rather than fabricated benchmarks or screenshots.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- 9. Demo Video Section -->
-    <section id="demo" class="section">
+    <section id="demo" class="section section-alt">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-eyebrow">Walkthrough</span>
@@ -422,7 +567,7 @@
     </section>
 
     <!-- 10. GitHub Repository Callout -->
-    <section id="repository" class="section section-alt">
+    <section id="repository" class="section">
       <div class="container">
         <div class="cta-card reveal">
           <div>
